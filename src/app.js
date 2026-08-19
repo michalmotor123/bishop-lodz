@@ -1,6 +1,9 @@
 // JavaScript for Bischop Car Rental Landing Page
 
 document.addEventListener('DOMContentLoaded', () => {
+    // Enable reveal animations since JavaScript is active
+    document.documentElement.classList.add('js-enabled');
+
     // 1. Mobile Menu Toggle
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
@@ -83,6 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         card.classList.remove('animate-fade-in');
                         void card.offsetWidth; // Reflow to reset animation
                         card.classList.add('animate-fade-in');
+                        card.classList.add('active'); // Ensure reveal class is active when filtering
                     } else {
                         card.style.display = 'none';
                     }
@@ -146,4 +150,136 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
     });
+
+    // 6. Scroll Reveal Animation & Stats Counter Animation
+    const counters = document.querySelectorAll('.stat-number');
+    
+    // Initialize stats counters to 0 on load (if they have data-target)
+    const initCounters = () => {
+        counters.forEach(counter => {
+            const target = counter.getAttribute('data-target');
+            if (target) {
+                const prefix = counter.getAttribute('data-prefix') || '';
+                const suffix = counter.getAttribute('data-suffix') || '';
+                counter.textContent = prefix + "0" + suffix;
+            }
+        });
+    };
+    initCounters();
+
+    const animateCounters = () => {
+        counters.forEach(counter => {
+            const target = parseInt(counter.getAttribute('data-target'), 10);
+            if (isNaN(target)) return;
+
+            const prefix = counter.getAttribute('data-prefix') || '';
+            const suffix = counter.getAttribute('data-suffix') || '';
+            const useSeparator = counter.getAttribute('data-use-separator') === 'true';
+
+            let startTime = null;
+
+            const updateCount = (timestamp) => {
+                if (!startTime) startTime = timestamp;
+                const progress = Math.min((timestamp - startTime) / 1500, 1); // 1.5s duration
+                
+                // Ease out quad easing
+                const easeProgress = progress * (2 - progress);
+                const currentValue = Math.floor(easeProgress * target);
+
+                let formattedValue = currentValue.toString();
+                if (useSeparator) {
+                    formattedValue = currentValue.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+                }
+
+                counter.textContent = prefix + formattedValue + suffix;
+
+                if (progress < 1) {
+                    requestAnimationFrame(updateCount);
+                } else {
+                    let finalValue = target.toString();
+                    if (useSeparator) {
+                        finalValue = finalValue.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+                    }
+                    counter.textContent = prefix + finalValue + suffix;
+                }
+            };
+
+            requestAnimationFrame(updateCount);
+        });
+    };
+
+    const revealElements = document.querySelectorAll('.reveal');
+    if (revealElements.length > 0) {
+        const revealOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    if (entry.target.classList.contains('section-stats')) {
+                        animateCounters();
+                    }
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, revealOptions);
+
+        revealElements.forEach(el => {
+            revealObserver.observe(el);
+        });
+    }
+
+    // 7. Floating Contact Button & Pop-up
+    const floatingContact = document.querySelector('.floating-contact');
+    const toggleBtn = document.getElementById('toggleContactPopup');
+    const contactPopup = document.getElementById('contactPopup');
+    const closeBtn = document.getElementById('closeContactPopup');
+
+    if (floatingContact && toggleBtn && contactPopup) {
+        const openPopup = () => {
+            floatingContact.classList.add('is-open');
+            contactPopup.classList.add('is-active');
+            toggleBtn.setAttribute('aria-expanded', 'true');
+        };
+
+        const closePopup = () => {
+            floatingContact.classList.remove('is-open');
+            contactPopup.classList.remove('is-active');
+            toggleBtn.setAttribute('aria-expanded', 'false');
+        };
+
+        toggleBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isOpen = floatingContact.classList.contains('is-open');
+            if (isOpen) {
+                closePopup();
+            } else {
+                openPopup();
+            }
+        });
+
+        if (closeBtn) {
+            closeBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                closePopup();
+            });
+        }
+
+        // Close when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!floatingContact.contains(e.target)) {
+                closePopup();
+            }
+        });
+
+        // Close on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closePopup();
+            }
+        });
+    }
 });

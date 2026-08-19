@@ -165,14 +165,14 @@
         </section>
 
         <!-- Stats / Social Proof Section -->
-        <section class="section-stats">
+        <section class="section-stats reveal">
             <div class="container stats-container">
                 <div class="stat-item">
                     <div class="stat-icon">
                         <i data-lucide="award"></i>
                     </div>
                     <div class="stat-content">
-                        <div class="stat-number">30 lat</div>
+                        <div class="stat-number" data-target="30" data-suffix=" lat">30 lat</div>
                         <div class="stat-label">doświadczenia</div>
                     </div>
                 </div>
@@ -182,8 +182,8 @@
                         <i data-lucide="users"></i>
                     </div>
                     <div class="stat-content">
-                        <div class="stat-number">+50 000</div>
-                        <div class="stat-label">zadowolonych kierowców</div>
+                        <div class="stat-number" data-target="10000" data-use-separator="true">10 000</div>
+                        <div class="stat-label">zadowolonych klientów</div>
                     </div>
                 </div>
                 <div class="stat-divider"></div>
@@ -192,7 +192,7 @@
                         <i data-lucide="shield-check"></i>
                     </div>
                     <div class="stat-content">
-                        <div class="stat-number">100%</div>
+                        <div class="stat-number" data-target="100" data-suffix="%">100%</div>
                         <div class="stat-label">sprawnej floty</div>
                     </div>
                 </div>
@@ -204,7 +204,7 @@
         <!-- Trust / Warranty Banner Section -->
         <section class="trust-banner-section">
             <div class="container">
-                <div class="trust-banner">
+                <div class="trust-banner reveal">
                     <div class="trust-banner-header">
                         <div class="trust-banner-icon">
                             <i data-lucide="award"></i>
@@ -241,11 +241,11 @@
         <!-- Fleet Section -->
         <section id="flota" class="section">
             <div class="container">
-                <h2 class="section-title">Nasza <span>Flota Samochodów</span></h2>
-                <p class="section-subtitle">Wybierz pojazd, który najbardziej Ci odpowiada. Wszystkie rezerwacje realizujemy telefonicznie.</p>
+                <h2 class="section-title reveal">Nasza <span>Flota Samochodów</span></h2>
+                <p class="section-subtitle reveal reveal-delay-1">Wybierz pojazd, który najbardziej Ci odpowiada. Wszystkie rezerwacje realizujemy telefonicznie.</p>
                 
                 <!-- Category Filters -->
-                <div class="fleet-filters">
+                <div class="fleet-filters reveal reveal-delay-2">
                     <button class="filter-btn is-active" data-category="all">Wszystkie</button>
                     <button class="filter-btn" data-category="osobowe">Osobowe</button>
                     <button class="filter-btn" data-category="suv">SUV-y</button>
@@ -257,7 +257,7 @@
                 <!-- Cars Grid -->
                 <div class="fleet-grid">
                     <!-- Class 1: Osobowe -->
-                    <article class="car-card" data-category="osobowe">
+                    <article class="car-card reveal" data-category="osobowe">
                         <div class="car-image-container">
                             <img src="images/white_golf.jpg" alt="Samochody Osobowe" class="car-img">
                             <span class="car-tag">Osobowe</span>
@@ -286,7 +286,7 @@
                     </article>
 
                     <!-- Class 2: SUV -->
-                    <article class="car-card" data-category="suv">
+                    <article class="car-card reveal" data-category="suv">
                         <div class="car-image-container">
                             <img src="images/white_tiguan.jpg" alt="Samochody typu SUV" class="car-img">
                             <span class="car-tag">SUV-y</span>
@@ -315,7 +315,7 @@
                     </article>
 
                     <!-- Class 3: Busy Osobowe -->
-                    <article class="car-card" data-category="busy-osobowe">
+                    <article class="car-card reveal" data-category="busy-osobowe">
                         <div class="car-image-container">
                             <img src="images/white_caravelle.jpg" alt="Busy Osobowe" class="car-img">
                             <span class="car-tag">Busy Osobowe</span>
@@ -344,7 +344,7 @@
                     </article>
 
                     <!-- Class 4: Busy Dostawcze -->
-                    <article class="car-card" data-category="dostawcze">
+                    <article class="car-card reveal" data-category="dostawcze">
                         <div class="car-image-container">
                             <img src="images/white_master.jpg" alt="Busy Dostawcze" class="car-img">
                             <span class="car-tag">Dostawcze</span>
@@ -373,7 +373,7 @@
                     </article>
 
                     <!-- Class 5: Chłodnie Mroźne -->
-                    <article class="car-card" data-category="dostawcze">
+                    <article class="car-card reveal" data-category="dostawcze">
                         <div class="car-image-container">
                             <img src="images/white_chlodnia.jpg" alt="Chłodnie Mroźne" class="car-img">
                             <span class="car-tag">Chłodnie</span>
@@ -402,7 +402,7 @@
                     </article>
 
                     <!-- Class 6: Autolawety -->
-                    <article class="car-card" data-category="lawety">
+                    <article class="car-card reveal" data-category="lawety">
                         <div class="car-image-container">
                             <img src="images/white_autolaweta.jpg" alt="Autolawety pomoc drogowa" class="car-img">
                             <span class="car-tag">Autolawety</span>
@@ -431,7 +431,7 @@
                     </article>
 
                     <!-- Class 7: Lawety -->
-                    <article class="car-card" data-category="lawety">
+                    <article class="car-card reveal" data-category="lawety">
                         <div class="car-image-container">
                             <img src="images/white_laweta.jpg" alt="Lawety przyczepy" class="car-img">
                             <span class="car-tag">Lawety</span>
@@ -463,14 +463,14 @@
         </section>
 
         <!-- Advantages Section -->
-        <section id="zalety" class="section">
+        <section id="zalety" class="section section-dark">
             <div class="container">
-                <h2 class="section-title">Dlaczego <span>Bischop Auta</span>?</h2>
-                <p class="section-subtitle">Trzy dekady doświadczenia i tysiące zadowolonych kierowców. Sprawdź, dlaczego warto nam zaufać.</p>
+                <h2 class="section-title reveal">Dlaczego <span>Bischop Auta</span>?</h2>
+                <p class="section-subtitle reveal reveal-delay-1">Trzy dekady doświadczenia i tysiące zadowolonych kierowców. Sprawdź, dlaczego warto nam zaufać.</p>
                 
                 <div class="features-grid">
                     <!-- Advantage 1 -->
-                    <div class="feature-card">
+                    <div class="feature-card reveal reveal-delay-1">
                         <div class="feature-icon">
                             <i data-lucide="award"></i>
                         </div>
@@ -478,7 +478,7 @@
                         <p>Trzy dekady doświadczenia to tysiące przejechanych kilometrów i zaufanie kierowców. Wiemy, czego potrzebujesz, by podróżować komfortowo i bezpiecznie.</p>
                     </div>
                     <!-- Advantage 2 -->
-                    <div class="feature-card">
+                    <div class="feature-card reveal reveal-delay-2">
                         <div class="feature-icon">
                             <i data-lucide="wrench"></i>
                         </div>
@@ -486,7 +486,7 @@
                         <p>Każdy pojazd w naszej flocie przechodzi regularne, rygorystyczne przeglądy techniczne. Dajemy Ci auto sprawne, czyste i w pełni przygotowane do drogi.</p>
                     </div>
                     <!-- Advantage 3 -->
-                    <div class="feature-card">
+                    <div class="feature-card reveal reveal-delay-3">
                         <div class="feature-icon">
                             <i data-lucide="phone-call"></i>
                         </div>
@@ -494,7 +494,7 @@
                         <p>Nie zostawiamy Cię samego. Nasz zespół jest pod telefonem na każdym etapie wynajmu, gotowy pomóc w każdej sytuacji.</p>
                     </div>
                     <!-- Advantage 4 -->
-                    <div class="feature-card">
+                    <div class="feature-card reveal reveal-delay-4">
                         <div class="feature-icon">
                             <i data-lucide="file-text"></i>
                         </div>
@@ -508,24 +508,24 @@
         <!-- How It Works Section -->
         <section id="proces" class="section">
             <div class="container">
-                <h2 class="section-title">Wynajem w <span>3 Prostych Krokach</span></h2>
-                <p class="section-subtitle">Oszczędzaj czas dzięki uproszczonemu procesowi rezerwacji pojazdów.</p>
+                <h2 class="section-title reveal">Wynajem w <span>3 Prostych Krokach</span></h2>
+                <p class="section-subtitle reveal reveal-delay-1">Oszczędzaj czas dzięki uproszczonemu procesowi rezerwacji pojazdów.</p>
                 
                 <div class="process-grid">
                     <!-- Step 1 -->
-                    <div class="process-step">
+                    <div class="process-step reveal reveal-delay-1">
                         <div class="step-number">1</div>
                         <h3>Wybierz auto</h3>
                         <p>Zapoznaj się z naszą ofertą na stronie i wybierz model idealnie dopasowany do Twoich potrzeb.</p>
                     </div>
                     <!-- Step 2 -->
-                    <div class="process-step">
+                    <div class="process-step reveal reveal-delay-2">
                         <div class="step-number">2</div>
                         <h3>Dopełnij formalności</h3>
                         <p>Zadzwoń do nas pod numer 609 655 555. Szybkie i proste formalności załatwimy w kilka minut.</p>
                     </div>
                     <!-- Step 3 -->
-                    <div class="process-step">
+                    <div class="process-step reveal reveal-delay-3">
                         <div class="step-number">3</div>
                         <h3>Ruszaj w drogę</h3>
                         <p>Odbierz kluczyki w naszej bazie w Łodzi lub zamów podstawienie pojazdu pod wskazany adres.</p>
@@ -535,12 +535,12 @@
         </section>
 
         <!-- FAQ Section -->
-        <section id="faq" class="section">
+        <section id="faq" class="section section-dark">
             <div class="container">
-                <h2 class="section-title">Często <span>Zadawane Pytania (FAQ)</span></h2>
-                <p class="section-subtitle">Dowiedz się więcej o procesie wynajmu, dokumentach i zasadach współpracy z Bischop Łódź.</p>
+                <h2 class="section-title reveal">Często <span>Zadawane Pytania (FAQ)</span></h2>
+                <p class="section-subtitle reveal reveal-delay-1">Dowiedz się więcej o procesie wynajmu, dokumentach i zasadach współpracy z Bischop Łódź.</p>
                 
-                <div class="faq-accordion">
+                <div class="faq-accordion reveal reveal-delay-2">
                     <!-- Item 1 -->
                     <div class="faq-item">
                         <button class="faq-trigger" aria-expanded="false">
@@ -604,11 +604,11 @@
         <!-- Testimonials Section -->
         <section id="opinie" class="section">
             <div class="container">
-                <h2 class="section-title">Co mówią o nas <span>nasi klienci</span>?</h2>
-                <p class="section-subtitle">Zobacz opinie o Bischop Auta bezpośrednio z naszej wizytówki w Google.</p>
+                <h2 class="section-title reveal">Co mówią o nas <span>nasi klienci</span>?</h2>
+                <p class="section-subtitle reveal reveal-delay-1">Zobacz opinie o Bischop Auta bezpośrednio z naszej wizytówki w Google.</p>
                 
                 <!-- Google Reviews Summary Banner -->
-                <div class="google-reviews-summary">
+                <div class="google-reviews-summary reveal reveal-delay-2">
                     <div class="google-rating-score">
                         <span class="rating-number">5.0</span>
                         <div class="rating-stars-container">
@@ -645,7 +645,7 @@
 
                 <div class="testimonials-grid">
                     <!-- Testimonial 1 -->
-                    <div class="testimonial-card google-card">
+                    <div class="testimonial-card google-card reveal reveal-delay-1">
                         <div class="card-header-google">
                             <div class="user-info">
                                 <div class="user-avatar" style="background-color: #e0f2fe; color: #0369a1;">A</div>
@@ -673,7 +673,7 @@
                     </div>
                     
                     <!-- Testimonial 2 -->
-                    <div class="testimonial-card google-card">
+                    <div class="testimonial-card google-card reveal reveal-delay-2">
                         <div class="card-header-google">
                             <div class="user-info">
                                 <div class="user-avatar" style="background-color: #fef3c7; color: #b45309;">RB</div>
@@ -701,7 +701,7 @@
                     </div>
 
                     <!-- Testimonial 3 -->
-                    <div class="testimonial-card google-card">
+                    <div class="testimonial-card google-card reveal reveal-delay-3">
                         <div class="card-header-google">
                             <div class="user-info">
                                 <div class="user-avatar" style="background-color: #dcfce7; color: #15803d;">MJ</div>
@@ -734,12 +734,12 @@
         <!-- Contact Section -->
         <section id="kontakt" class="section">
             <div class="container">
-                <h2 class="section-title">Skontaktuj się z <span>Bischop Łódź</span></h2>
-                <p class="section-subtitle">Wszystkie rezerwacje przyjmujemy drogą telefoniczną. Zadzwoń do nas!</p>
+                <h2 class="section-title reveal">Skontaktuj się z <span>Bischop Łódź</span></h2>
+                <p class="section-subtitle reveal reveal-delay-1">Wszystkie rezerwacje przyjmujemy drogą telefoniczną. Zadzwoń do nas!</p>
                 
                 <div class="contact-wrapper">
                     <!-- Contact Details -->
-                    <div class="contact-info">
+                    <div class="contact-info reveal reveal-left reveal-delay-2">
                         <div class="contact-details-list">
                             <!-- Item 1: Phone -->
                             <div class="contact-item">
@@ -776,7 +776,7 @@
                         <!-- Social buttons -->
                         <div class="social-links">
                             <a href="https://www.facebook.com/profile.php?id=100083366281399#" target="_blank" rel="noopener" class="social-btn" aria-label="Facebook">
-                                <i data-lucide="facebook"></i>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
                             </a>
                             <a href="https://share.google/CnYCX52MKcyaE690P" target="_blank" rel="noopener" class="social-btn" aria-label="Google Maps">
                                 <i data-lucide="map"></i>
@@ -785,7 +785,7 @@
                     </div>
 
                     <!-- Map Container -->
-                    <div class="map-wrapper">
+                    <div class="map-wrapper reveal reveal-right reveal-delay-2">
                         <!-- Real Google Maps Embed Iframe for Rzgowska 266 Łódź -->
                         <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2470.8351052600267!2d19.480992312678685!3d51.70783457173167!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x471bcbda4dff48e5%3A0xe543e33ea2197ee4!2sRzgowska%20266%2C%2093-338%20%C5%81%C3%B3d%C5%BA!5e0!3m2!1spl!2spl!4v1700000000000!5m2!1spl!2spl" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                     </div>
@@ -795,7 +795,7 @@
     </main>
 
     <!-- Footer -->
-    <footer class="footer">
+    <footer class="footer footer-dark">
         <div class="container">
             <div class="footer-wrapper">
                 <div class="footer-brand">
@@ -808,7 +808,7 @@
                     </p>
                     <div class="social-links">
                         <a href="https://www.facebook.com/profile.php?id=100083366281399#" target="_blank" rel="noopener" class="social-btn" aria-label="Facebook">
-                            <i data-lucide="facebook"></i>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
                         </a>
                         <a href="https://share.google/CnYCX52MKcyaE690P" target="_blank" rel="noopener" class="social-btn" aria-label="Google Maps">
                             <i data-lucide="map"></i>
@@ -842,10 +842,54 @@
             
             <div class="footer-bottom">
                 <p>&copy; 2026 Bischop Wynajem Aut Łódź. Wszelkie prawa zastrzeżone.</p>
-                <p>Projekt i realizacja: Antigravity AI</p>
             </div>
         </div>
     </footer>
+
+    <!-- Floating Contact Button & Pop-up -->
+    <div class="floating-contact">
+        <!-- Pop-up Card -->
+        <div class="contact-popup" id="contactPopup">
+            <div class="popup-header">
+                <h3>Skontaktuj się z nami</h3>
+                <button class="popup-close-btn" id="closeContactPopup" aria-label="Zamknij popup">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="popup-body">
+                <p class="popup-intro">Wszystkie rezerwacje przyjmujemy telefonicznie. Skontaktuj się z nami:</p>
+                
+                <a href="tel:+48609655555" class="popup-action-btn phone-btn">
+                    <i data-lucide="phone"></i>
+                    <span>Zadzwoń: +48 609 655 555</span>
+                </a>
+                
+
+                <a href="https://share.google/CnYCX52MKcyaE690P" target="_blank" rel="noopener" class="popup-action-btn map-btn">
+                    <i data-lucide="map-pin"></i>
+                    <span>Siedziba: Rzgowska 266</span>
+                </a>
+
+                <div class="popup-hours">
+                    <div class="hours-title">
+                        <i data-lucide="clock"></i>
+                        <span>Godziny otwarcia:</span>
+                    </div>
+                    <p>Pon. - Pt.: 09:00 - 18:00</p>
+                    <p>Sob.: 09:00 - 14:00</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Floating Button -->
+        <button class="floating-contact-btn" id="toggleContactPopup" aria-label="Skontaktuj się z nami" aria-expanded="false">
+            <span class="btn-pulse"></span>
+            <div class="btn-icon-wrapper">
+                <i data-lucide="phone" class="btn-icon-open"></i>
+                <i data-lucide="x" class="btn-icon-close"></i>
+            </div>
+        </button>
+    </div>
 
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
