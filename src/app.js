@@ -210,26 +210,51 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const revealElements = document.querySelectorAll('.reveal');
     if (revealElements.length > 0) {
-        const revealOptions = {
-            threshold: 0.15,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const revealObserver = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                    if (entry.target.classList.contains('section-stats')) {
-                        animateCounters();
-                    }
-                    observer.unobserve(entry.target);
+        // Add subtle stagger to fleet grid cards if they don't already have an explicit delay
+        document.querySelectorAll('.fleet-grid, .fleet-subgrid').forEach(grid => {
+            const cards = grid.querySelectorAll('.reveal');
+            cards.forEach((card, index) => {
+                if (!card.className.includes('reveal-delay-')) {
+                    card.style.transitionDelay = `${(index % 3) * 0.08}s`;
                 }
             });
-        }, revealOptions);
-
-        revealElements.forEach(el => {
-            revealObserver.observe(el);
         });
+
+        const activateReveal = (el) => {
+            if (el.classList.contains('active')) return;
+            el.classList.add('active');
+            if (el.classList.contains('section-stats')) {
+                animateCounters();
+            }
+            el.addEventListener('transitionend', (e) => {
+                if (e.propertyName === 'opacity') {
+                    el.classList.add('reveal-done');
+                    el.style.transitionDelay = '';
+                }
+            }, { once: true });
+        };
+
+        if ('IntersectionObserver' in window) {
+            const revealOptions = {
+                threshold: 0.08,
+                rootMargin: '0px 0px -40px 0px'
+            };
+
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        activateReveal(entry.target);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, revealOptions);
+
+            revealElements.forEach(el => {
+                revealObserver.observe(el);
+            });
+        } else {
+            revealElements.forEach(activateReveal);
+        }
     }
 
     // 7. Floating Contact Button & Pop-up
@@ -282,4 +307,59 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
+
+    // 8. Subpage Fleet Group Filtering (flota.html)
+    const subpageFilterBtns = document.querySelectorAll('.subpage-filter-btn');
+    const fleetGroups = document.querySelectorAll('.fleet-group');
+
+    if (subpageFilterBtns.length > 0 && fleetGroups.length > 0) {
+        const applyGroupFilter = (groupKey) => {
+            subpageFilterBtns.forEach(btn => {
+                btn.classList.toggle('is-active', btn.getAttribute('data-group') === groupKey);
+            });
+
+            fleetGroups.forEach(group => {
+                if (groupKey === 'all' || group.id === groupKey) {
+                    group.style.display = 'block';
+                    if (groupKey !== 'all') {
+                        group.querySelectorAll('.reveal').forEach(el => {
+                            el.classList.add('active', 'reveal-done');
+                            el.style.transitionDelay = '';
+                        });
+                    }
+                } else {
+                    group.style.display = 'none';
+                }
+            });
+        };
+
+        subpageFilterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const groupKey = btn.getAttribute('data-group');
+                applyGroupFilter(groupKey);
+                if (groupKey !== 'all') {
+                    const targetGroup = document.getElementById(groupKey);
+                    if (targetGroup) {
+                        const headerOffset = 90;
+                        const topPos = targetGroup.getBoundingClientRect().top + window.pageYOffset - headerOffset;
+                        window.scrollTo({ top: topPos, behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+
+        // If arriving via hash link (e.g. flota.html#suv), scroll smoothly to that subgroup
+        if (window.location.hash) {
+            const hashId = window.location.hash.substring(1);
+            const targetGroup = document.getElementById(hashId);
+            if (targetGroup) {
+                setTimeout(() => {
+                    const headerOffset = 90;
+                    const topPos = targetGroup.getBoundingClientRect().top + window.pageYOffset - headerOffset;
+                    window.scrollTo({ top: topPos, behavior: 'smooth' });
+                }, 100);
+            }
+        }
+    }
 });
+
