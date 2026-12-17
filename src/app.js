@@ -348,6 +348,26 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
 
+        // If arriving via ?kategoria=... query parameter (e.g. from nav dropdown), filter and scroll to that group
+        const urlParams = new URLSearchParams(window.location.search);
+        const categoryParam = urlParams.get('kategoria');
+        if (categoryParam) {
+            const matchingBtn = Array.from(subpageFilterBtns).find(
+                btn => btn.getAttribute('data-group') === categoryParam
+            );
+            if (matchingBtn) {
+                applyGroupFilter(categoryParam);
+                const targetGroup = document.getElementById(categoryParam);
+                if (targetGroup) {
+                    setTimeout(() => {
+                        const headerOffset = 90;
+                        const topPos = targetGroup.getBoundingClientRect().top + window.pageYOffset - headerOffset;
+                        window.scrollTo({ top: topPos, behavior: 'smooth' });
+                    }, 100);
+                }
+            }
+        }
+
         // If arriving via hash link (e.g. flota.html#suv), scroll smoothly to that subgroup
         if (window.location.hash) {
             const hashId = window.location.hash.substring(1);
@@ -361,5 +381,21 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
     }
+
+    // 9. Desktop Nav Dropdown ARIA State
+    const navDropdowns = document.querySelectorAll('.nav-dropdown');
+    navDropdowns.forEach(dropdown => {
+        const trigger = dropdown.querySelector('.nav-dropdown-trigger');
+        if (!trigger) return;
+
+        dropdown.addEventListener('mouseenter', () => trigger.setAttribute('aria-expanded', 'true'));
+        dropdown.addEventListener('mouseleave', () => trigger.setAttribute('aria-expanded', 'false'));
+        dropdown.addEventListener('focusin', () => trigger.setAttribute('aria-expanded', 'true'));
+        dropdown.addEventListener('focusout', (e) => {
+            if (!dropdown.contains(e.relatedTarget)) {
+                trigger.setAttribute('aria-expanded', 'false');
+            }
+        });
+    });
 });
 

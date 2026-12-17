@@ -116,7 +116,21 @@
             <!-- Desktop Nav Links -->
             <nav>
                 <ul class="nav-links">
-                    <li><a href="flota.html">Flota</a></li>
+                    <li class="nav-dropdown">
+                        <a href="flota.html" class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+                            Flota <i data-lucide="chevron-down" class="nav-chevron"></i>
+                        </a>
+                        <ul class="nav-dropdown-menu" aria-label="Kategorie aut">
+                            <li><a href="flota.html">Wszystkie pojazdy</a></li>
+                            <li><a href="flota.html?kategoria=osobowe">Osobowe</a></li>
+                            <li><a href="flota.html?kategoria=suv">SUV-y</a></li>
+                            <li><a href="flota.html?kategoria=busy-osobowe">Busy Osobowe</a></li>
+                            <li><a href="flota.html?kategoria=dostawcze">Busy Dostawcze</a></li>
+                            <li><a href="flota.html?kategoria=chlodnie">Chłodnie Mroźne</a></li>
+                            <li><a href="flota.html?kategoria=autolawety">Autolawety</a></li>
+                            <li><a href="flota.html?kategoria=lawety">Lawety</a></li>
+                        </ul>
+                    </li>
                     <li><a href="#zalety">Dlaczego my</a></li>
                     <li><a href="#proces">Jak to działa</a></li>
                     <li><a href="#faq">FAQ</a></li>
