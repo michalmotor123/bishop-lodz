@@ -116,6 +116,7 @@
             <!-- Desktop Nav Links -->
             <nav>
                 <ul class="nav-links">
+                    <li><a href="index.html">Strona główna</a></li>
                     <li class="nav-dropdown">
                         <a href="flota.html" class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
                             Flota <i data-lucide="chevron-down" class="nav-chevron"></i>
@@ -133,8 +134,7 @@
                     </li>
                     <li><a href="index.html#zalety">Dlaczego my</a></li>
                     <li><a href="index.html#proces">Jak to działa</a></li>
-                    <li><a href="index.html#faq">FAQ</a></li>
-                    <li><a href="index.html#kontakt">Kontakt</a></li>
+                    <li><a href="#kontakt">Kontakt</a></li>
                 </ul>
             </nav>
 
@@ -153,11 +153,11 @@
 
         <!-- Mobile Navigation Menu Panel -->
         <div id="mobile-menu" class="mobile-menu-panel">
+            <a href="index.html">Strona główna</a>
             <a href="flota.html">Flota</a>
             <a href="index.html#zalety">Dlaczego my</a>
             <a href="index.html#proces">Jak to działa</a>
-            <a href="index.html#faq">FAQ</a>
-            <a href="index.html#kontakt">Kontakt</a>
+            <a href="#kontakt">Kontakt</a>
             <a href="tel:+48609655555" class="btn btn-primary btn-full">
                 <i data-lucide="phone"></i> Zadzwoń i zarezerwuj
             </a>
@@ -765,8 +765,8 @@
         </section>
     </main>
 
-    <!-- Footer -->
-    <footer class="footer">
+    <!-- Footer / Contact -->
+    <footer id="kontakt" class="footer">
         <div class="container">
             <div class="footer-wrapper reveal">
                 <div class="footer-brand">
@@ -799,39 +799,47 @@
                             </g>
                         </svg>
                     </a>
-                    <p class="footer-description">
-                        Nowoczesna i sprawdzona wypożyczalnia samochodów w Łodzi. Bezproblemowy i szybki wynajem aut osobowych, SUV-ów, busów oraz pojazdów specjalistycznych.
-                    </p>
-                    <div class="footer-socials">
-                        <a href="https://www.facebook.com/profile.php?id=100083366281399#" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-                            <i data-lucide="facebook"></i>
-                        </a>
-                        <a href="https://share.google/CnYCX52MKcyaE690P" target="_blank" rel="noopener noreferrer" aria-label="Wizytówka Google">
-                            <i data-lucide="map-pin"></i>
-                        </a>
+                    <p class="footer-description">Wszystkie rezerwacje przyjmujemy drogą telefoniczną. Zadzwoń do nas i zarezerwuj auto w Łodzi.</p>
+                </div>
+
+                <div class="footer-contact">
+                    <div class="footer-contact-col">
+                        <div class="contact-item">
+                            <div class="contact-item-icon">
+                                <i data-lucide="phone"></i>
+                            </div>
+                            <div class="contact-item-text">
+                                <h4>Telefon (Rezerwacje)</h4>
+                                <p><a href="tel:+48609655555">+48 609 655 555</a></p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-item-icon">
+                                <i data-lucide="clock"></i>
+                            </div>
+                            <div class="contact-item-text">
+                                <h4>Godziny otwarcia</h4>
+                                <p>Poniedziałek - Piątek: 09:00 - 18:00<br>Sobota: 09:00 - 14:00<br>Niedziela: Zamknięte</p>
+                            </div>
+                        </div>
                     </div>
-                </div>
 
-                <div class="footer-links">
-                    <h4>Nawigacja</h4>
-                    <ul>
-                        <li><a href="index.html">Strona Główna</a></li>
-                        <li><a href="index.html#flota">Kategorie Floty</a></li>
-                        <li><a href="index.html#zalety">Dlaczego my</a></li>
-                        <li><a href="index.html#proces">Jak to działa</a></li>
-                        <li><a href="index.html#faq">FAQ</a></li>
-                        <li><a href="index.html#kontakt">Kontakt</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-links">
-                    <h4>Obsługa Klienta</h4>
-                    <ul>
-                        <li>Infolinia: <a href="tel:+48609655555">+48 609 655 555</a></li>
-                        <li>Adres: ul. Rzgowska 266, 93-338 Łódź</li>
-                        <li>Godziny pracy: Pon. - Pt. 09:00 - 18:00, Sob. 09:00 - 14:00</li>
-                        <li>Rezerwacja: Wyłącznie telefonicznie</li>
-                    </ul>
+                    <div class="footer-contact-col">
+                        <div class="contact-item">
+                            <div class="contact-item-icon">
+                                <i data-lucide="map-pin"></i>
+                            </div>
+                            <div class="contact-item-text">
+                                <h4>Siedziba firmy</h4>
+                                <p>ul. Rzgowska 266, 93-338 Łódź</p>
+                            </div>
+                        </div>
+                        <div class="footer-contact-actions">
+                            <a href="https://www.google.com/maps/dir/?api=1&destination=Rzgowska+266%2C+93-338+%C5%81%C3%B3d%C5%BA" target="_blank" rel="noopener" class="btn btn-primary">
+                                <i data-lucide="navigation"></i> Wyznacz trasę
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </div>
 
