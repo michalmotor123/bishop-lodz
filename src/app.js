@@ -7,41 +7,43 @@ document.addEventListener('DOMContentLoaded', () => {
     // 1. Mobile Menu Toggle
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
-    const menuIcon = mobileMenuBtn ? mobileMenuBtn.querySelector('i') : null;
+    const mobileMenuCloseBtn = document.getElementById('mobile-menu-close');
 
     if (mobileMenuBtn && mobileMenu) {
-        mobileMenuBtn.addEventListener('click', () => {
-            const isOpen = mobileMenu.classList.toggle('is-open');
-            mobileMenuBtn.setAttribute('aria-expanded', isOpen);
-            
-            // Switch Lucide icons (menu <-> x) dynamically if lucide is available
-            if (menuIcon) {
-                if (isOpen) {
-                    menuIcon.setAttribute('data-lucide', 'x');
-                } else {
-                    menuIcon.setAttribute('data-lucide', 'menu');
-                }
-                if (window.lucide) {
-                    window.lucide.createIcons();
-                }
+        const setMobileMenuOpen = (isOpen) => {
+            mobileMenu.classList.toggle('is-open', isOpen);
+            mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+            mobileMenuBtn.setAttribute('aria-label', isOpen ? 'Zamknij menu' : 'Otwórz menu');
+            mobileMenuBtn.innerHTML = `<i data-lucide="${isOpen ? 'x' : 'menu'}"></i>`;
+            if (window.lucide) {
+                window.lucide.createIcons();
             }
+        };
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isOpen = !mobileMenu.classList.contains('is-open');
+            setMobileMenuOpen(isOpen);
         });
+
+        if (mobileMenuCloseBtn) {
+            mobileMenuCloseBtn.addEventListener('click', () => {
+                setMobileMenuOpen(false);
+            });
+        }
 
         // Close mobile menu when clicking a link
         const mobileLinks = mobileMenu.querySelectorAll('a');
         mobileLinks.forEach(link => {
             link.addEventListener('click', () => {
-                mobileMenu.classList.remove('is-open');
-                if (menuIcon) {
-                    menuIcon.setAttribute('data-lucide', 'menu');
-                    if (window.lucide) {
-                        window.lucide.createIcons();
-                    }
-                }
-                if (mobileMenuBtn) {
-                    mobileMenuBtn.setAttribute('aria-expanded', 'false');
-                }
+                setMobileMenuOpen(false);
             });
+        });
+
+        // Close mobile menu on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && mobileMenu.classList.contains('is-open')) {
+                setMobileMenuOpen(false);
+            }
         });
     }
 
